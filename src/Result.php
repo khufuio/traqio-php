@@ -41,6 +41,12 @@ final class Result
          * @var array{source: string, medium: string|null, campaign: string|null}|null
          */
         public readonly ?array $source = null,
+        /**
+         * True when the call was sent in debug mode: Traqio stored it for the console's
+         * Debug view and nothing else — nobody is acquired, no trackID is looked at
+         * (`trackId` stays null), nothing is counted, attributed or billed.
+         */
+        public readonly bool $debug = false,
     ) {
     }
 
@@ -55,6 +61,7 @@ final class Result
             Attribution::fromArray(is_array($data['attribution'] ?? null) ? $data['attribution'] : []),
             (bool) ($data['erased'] ?? false),
             self::source($data['source'] ?? null),
+            ($data['debug'] ?? false) === true,
         );
     }
 

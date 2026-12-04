@@ -21,7 +21,9 @@ return [
 
     // Flags every call as development traffic: shown in the console's Debug view,
     // never counted, attributed, forwarded to ad networks or billed. Defaults to on
-    // in the local and testing environments.
-    'debug' => env('TRAQIO_DEBUG') ?? app()->environment('local', 'testing'),
+    // in the local and testing environments (unset = decided by the service provider:
+    // a published config file is loaded before the app knows its environment, so it
+    // cannot ask for it here).
+    'debug' => env('TRAQIO_DEBUG'),
 
 ];

@@ -19,7 +19,7 @@ use Traqio\Http\TransportException;
  */
 final class Traqio
 {
-    public const VERSION = '0.3.0';
+    public const VERSION = '0.3.1';
 
     private const DEFAULT_ENDPOINT = 'https://api.traqio.app';
     private const SECRET_PREFIX = 'tq_sk_';
@@ -419,14 +419,16 @@ final class Traqio
     }
 
     /**
-     * A development process: TRAQIO_DEBUG set to `1` / `true`, or APP_ENV one of
-     * local, development, dev, testing. Anything else — APP_ENV unset included — is
-     * production.
+     * A development process. An explicit TRAQIO_DEBUG decides (`1` / `true` = on, any
+     * other value — `0`, `false` — = off), like the Node SDK; unset, APP_ENV one of
+     * local, development, dev, testing turns it on. Anything else — APP_ENV unset
+     * included — is production.
      */
     private static function detectDebug(): bool
     {
-        if (in_array(self::env('TRAQIO_DEBUG'), ['1', 'true'], true)) {
-            return true;
+        $flag = self::env('TRAQIO_DEBUG');
+        if ($flag !== '') {
+            return in_array($flag, ['1', 'true'], true);
         }
 
         return in_array(self::env('APP_ENV'), self::DEV_ENVIRONMENTS, true);

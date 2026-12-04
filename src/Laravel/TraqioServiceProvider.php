@@ -28,7 +28,9 @@ final class TraqioServiceProvider extends ServiceProvider
                 'endpoint' => (string) ($config['endpoint'] ?? 'https://api.traqio.app'),
                 'timeout' => (float) ($config['timeout'] ?? 10),
                 'max_retries' => (int) ($config['max_retries'] ?? 2),
-                'debug' => isset($config['debug']) ? filter_var($config['debug'], FILTER_VALIDATE_BOOLEAN) : null,
+                'debug' => isset($config['debug'])
+                    ? filter_var($config['debug'], FILTER_VALIDATE_BOOLEAN)
+                    : $app->environment('local', 'testing'),
             ]);
         });
         $this->app->alias(Traqio::class, 'traqio');

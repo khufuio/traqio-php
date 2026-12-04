@@ -232,14 +232,18 @@ try {
 ## Debug mode
 
 Calls from a development machine are flagged as debug traffic. Without a `debug`
-option, the client turns it on by itself when `TRAQIO_DEBUG` is `1` or `true`, or
-when `APP_ENV` is `local`, `development`, `dev` or `testing`; anything else — `APP_ENV`
-unset included — is production. In Laravel, `traqio.debug` defaults to `TRAQIO_DEBUG`,
-else to the `local` and `testing` environments. `'debug' => true` or `false` overrides
-the detection, and `$traqio->isDebug()` tells which mode is on.
+option, an explicit `TRAQIO_DEBUG` decides (`1` / `true` = on, `0` / `false` = off);
+unset, the client turns it on when `APP_ENV` is `local`, `development`, `dev` or
+`testing`; anything else — `APP_ENV` unset included — is production. In Laravel,
+`traqio.debug` defaults to `TRAQIO_DEBUG`, else to the `local` and `testing`
+environments. `'debug' => true` or `false` overrides the detection, and
+`$traqio->isDebug()` tells which mode is on.
 
 Debug traffic shows in the console's **Debug** view, but it is never counted,
-attributed, forwarded to ad networks or billed.
+attributed, forwarded to ad networks or billed — and nobody is acquired: a debug
+`signup()` answers `acquired: false` and `trackId: null` whatever the cookie held, with
+`$result->debug === true`. A fresh Laravel app ships `APP_ENV=local`, so this is the
+mode you start in: set `TRAQIO_DEBUG=false` to see a real attribution from your machine.
 
 ## Requirements
 

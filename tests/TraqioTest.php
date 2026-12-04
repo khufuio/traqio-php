@@ -152,6 +152,24 @@ final class TraqioTest extends TestCase
         }
     }
 
+    public function testTraqioDebugFalseBeatsALocalAppEnv(): void
+    {
+        // A blank Laravel app ships APP_ENV=local: TRAQIO_DEBUG=false must be able to send
+        // real traffic from it (found replaying the install, todo cmx8m37y6000a).
+        $this->setEnv('APP_ENV', 'local');
+        foreach (['false', '0', 'no'] as $value) {
+            $this->setEnv('TRAQIO_DEBUG', $value);
+            self::assertFalse($this->client(new FakeTransport(FakeTransport::json(201, self::OK)))->isDebug(), "TRAQIO_DEBUG={$value}");
+        }
+    }
+
+    public function testTheResultSaysWhenTheCallWasDebug(): void
+    {
+        $debug = new FakeTransport(FakeTransport::json(201, ['ok' => true, 'accepted' => 0, 'duplicates' => 0, 'acquired' => false, 'attribution' => ['type' => 'organic', 'network' => 'organic'], 'debug' => true]));
+        self::assertTrue($this->client($debug, ['debug' => true])->signup('u1')->debug);
+        self::assertFalse($this->client(new FakeTransport(FakeTransport::json(201, self::OK)))->signup('u1')->debug);
+    }
+
     public function testExplicitFalseBeatsTheEnv(): void
     {
         $this->setEnv('TRAQIO_DEBUG', '1');
